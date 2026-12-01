@@ -20,7 +20,21 @@ import java.util.List;
  */
 public class AdminHandler {
 
+    // Default admin account, created automatically when no admin exists yet
+    public static final String DEFAULT_ADMIN_USERNAME = "Nirza";
+    public static final String DEFAULT_ADMIN_PASSWORD = "Nirza123";
+
     private static final Path FILE = Paths.get("data", "admins.txt");
+
+    static {
+        createDefaultAdminIfNone();
+    }
+
+    private static void createDefaultAdminIfNone() {
+        if (listAdmins().isEmpty()) {
+            saveAdmin(DEFAULT_ADMIN_USERNAME, DEFAULT_ADMIN_PASSWORD);
+        }
+    }
 
     public static boolean adminExists(String username) {
         return findAdmin(username) != null;

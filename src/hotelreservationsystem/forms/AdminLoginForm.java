@@ -1,6 +1,6 @@
 package hotelreservationsystem.forms;
 
-import hotelreservationsystem.utilities.AccountHandler;
+import hotelreservationsystem.utilities.AdminHandler;
 import hotelreservationsystem.utilities.MusicPlayer;
 import hotelreservationsystem.utilities.TextLimit;
 import javax.swing.*;
@@ -122,7 +122,7 @@ public class AdminLoginForm extends JFrame {
                 return;
             }
 
-            if (AccountHandler.login(username, password)) {
+            if (AdminHandler.login(username, password)) {
                  MusicPlayer.play();
                 JOptionPane.showMessageDialog(this, "Admin login successful!");
                 new AdminDashboard(username).setVisible(true);

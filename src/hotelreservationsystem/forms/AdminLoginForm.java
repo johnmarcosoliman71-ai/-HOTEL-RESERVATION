@@ -1,11 +1,12 @@
 package hotelreservationsystem.forms;
 
-import hotelreservationsystem.utilities.AdminHandler;
-import hotelreservationsystem.utilities.MusicPlayer;
+import hotelreservationsystem.utilities.AccountHandler;
 import hotelreservationsystem.utilities.TextLimit;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
 import java.awt.*;
+import hotelreservationsystem.utilities.MusicPlayer;
+
 
 public class AdminLoginForm extends JFrame {
 
@@ -27,10 +28,8 @@ public class AdminLoginForm extends JFrame {
         getContentPane().setBackground(BACKGROUND);
         setLayout(null);
 
-        JButton btnBack = new JButton("<< USER LOGIN");
-        btnBack.setForeground(new Color(0,0,0));
-        btnBack.setBackground(new Color(245, 158, 11));
-        btnBack.setBounds(55, 335, 280, 40);
+        JButton btnBack = new JButton("< USER LOGIN");
+        btnBack.setBounds(10, 10, 130, 26);
         styleLink(btnBack);
         add(btnBack);
 
@@ -91,17 +90,25 @@ public class AdminLoginForm extends JFrame {
         btnLogin.setBorderPainted(false);
         add(btnLogin);
         getRootPane().setDefaultButton(btnLogin);
+
+        JLabel lblRegister = new JLabel("Need an admin account?");
+        lblRegister.setBounds(55, 395, 280, 20);
+        lblRegister.setForeground(Color.LIGHT_GRAY);
+        lblRegister.setHorizontalAlignment(SwingConstants.CENTER);
+        add(lblRegister);
+
         JButton btnRegister = new JButton("CREATE ADMIN ACCOUNT");
-        btnRegister.setForeground(new Color(0,0,0));
-        btnRegister.setBackground(new Color(245, 158, 11));
-        btnBack.setBounds(55, 395, 280, 30);
-        styleLink(btnBack);
-        add(btnBack);
+        btnRegister.setBounds(55, 420, 280, 30);
+        styleLink(btnRegister);
+        add(btnRegister);
 
         btnBack.addActionListener(e -> {
             new LoginForm().setVisible(true);
             dispose();
         });
+
+        btnRegister.addActionListener(e ->
+                new AdminRegistrationForm().setVisible(true));
 
         btnLogin.addActionListener(e -> {
 
@@ -123,7 +130,6 @@ public class AdminLoginForm extends JFrame {
             }
 
             if (AdminHandler.login(username, password)) {
-                 MusicPlayer.play();
                 JOptionPane.showMessageDialog(this, "Admin login successful!");
                 new AdminDashboard(username).setVisible(true);
                 dispose();

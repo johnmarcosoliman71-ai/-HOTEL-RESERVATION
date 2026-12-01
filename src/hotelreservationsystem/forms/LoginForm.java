@@ -122,8 +122,6 @@ public class LoginForm extends JFrame {
 
     btnLogin.addActionListener(e -> {
 
-    MusicPlayer.play();
-
     String username = txtUsername.getText().trim();
     String password = new String(txtPassword.getPassword());
 
